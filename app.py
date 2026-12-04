@@ -19,9 +19,9 @@ NOMBRES = {
     "estatus": "Estatus del permiso",
 }
 
-st.set_page_config(page_title="Energía | Castillo y Verdugo", page_icon="⚡", layout="wide")
-st.title("⚡ Radar de permisos de generación eléctrica")
-st.caption("CASTILLO Y VERDUGO · Categoría Energía · Datos abiertos de la Comisión Nacional de Energía")
+st.set_page_config(page_title="Radar de permisos de generación eléctrica", layout="wide")
+st.title("Radar de permisos de generación eléctrica")
+st.caption("Categoría Energía, datos abiertos de la Comisión Nacional de Energía")
 
 @st.cache_data
 def cargar_csv():
@@ -115,7 +115,7 @@ if enviar:
     prob = modelo.predict_proba(fila)[0]
     clases = modelo.named_steps["clasificador"].classes_
     confianza = float(prob[list(clases).index(pred)])
-    st.success(f"Tecnología estimada: **{pred}** · probabilidad del modelo: **{confianza:.1%}**")
+    st.success(f"Tecnología estimada: **{pred}**, probabilidad del modelo: **{confianza:.1%}**")
     top = pd.DataFrame({"Tecnología": clases, "Probabilidad": prob}).sort_values("Probabilidad", ascending=False).head(8)
     st.plotly_chart(px.bar(top.sort_values("Probabilidad"), x="Probabilidad", y="Tecnología", orientation="h", title="Probabilidades estimadas"), use_container_width=True)
     with st.expander("¿Cómo interpretar este resultado?"):

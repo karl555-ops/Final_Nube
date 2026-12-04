@@ -1,6 +1,6 @@
-# Radar de permisos de generación eléctrica — Castillo y Verdugo
+# Radar de permisos de generación eléctrica
 
-Módulo de la categoría **Energía** asignada al equipo CASTILLO Y VERDUGO. Clasifica la tecnología de generación asociada a un permiso y presenta visualizaciones e interpretación con IA opcional.
+Módulo de la categoría **Energía**. Clasifica la tecnología de generación asociada a un permiso y presenta visualizaciones e interpretación con IA opcional.
 
 ## Dataset
 
